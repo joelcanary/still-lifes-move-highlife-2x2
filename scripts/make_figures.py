@@ -95,7 +95,7 @@ def figure_terms():
         ax.scatter([n for n, _ in new], [v for _, v in new], s=58, marker=marker, color=colour,
                    edgecolor=SURFACE, linewidth=1.2, zorder=4)
         n_end, v_end = pts[-1]
-        ax.annotate(f"{a}  {name}\na({n_end}) = {v_end:,}", (n_end, v_end), xytext=(10, 0),
+        ax.annotate(f"{a}  {name}\na({n_end}) = {v_end:,}", (n_end, v_end), xytext=(10, 10 if a == "A166476" else 0),
                     textcoords="offset points", va="center", fontsize=9.5, color=INK)
     ax.set_yscale("log")
     n_max = max(n for a, *_ in SEQUENCES for n, _ in bfile(a))   # the axis follows the b-files, not a typed limit
@@ -104,7 +104,7 @@ def figure_terms():
     ax.set_xlabel("n (live cells)", color=INK_SOFT, fontsize=10.5)
     ax.set_ylabel("strict still lifes with n cells", color=INK_SOFT, fontsize=10.5)
     hollow = plt.Line2D([], [], marker="o", linestyle="", markerfacecolor=SURFACE, markeredgecolor=INK_SOFT, markersize=7, label="already in the OEIS")
-    solid = plt.Line2D([], [], marker="o", linestyle="", color=INK_SOFT, markersize=7, label="added in November 2026")
+    solid = plt.Line2D([], [], marker="o", linestyle="", color=INK_SOFT, markersize=7, label="added in November and December 2026")
     ax.legend(handles=[hollow, solid], loc="upper left", frameon=False, fontsize=10, labelcolor=INK)
     ax.set_title("Four OEIS sequences, extended", loc="left", color=INK, fontsize=13, fontweight="bold")
     fig.tight_layout()
